@@ -9,12 +9,23 @@
 <style>
   /* ============================================================
      CONFIG NOTE FOR SAJIYA:
-     - To change his name/nickname, edit CONFIG near the bottom
-       of this file (inside <script>).
-     - To change photo captions, edit the text inside each
-       <p class="caption"> tag below.
-     - Photos & video are added live in the browser — no code
-       needed, just click the "+ add" boxes once you open the page.
+     - Name/nickname: edit CONFIG near the bottom of <script>.
+     - Photos: create a folder named "public" right next to this
+       index.html file, and drop in your photos named exactly:
+         public/photo1.png
+         public/photo2.png
+         public/photo3.png
+         public/photo4.png
+       (png or png both fine — just keep the same name + extension,
+       or update the src="" paths below to match your file names.
+       File names ARE case-sensitive once deployed, even though
+       Windows/Mac don't care locally — keep them lowercase.)
+     - Video: upload your video to YouTube as "Unlisted" (so it's
+       not searchable, but still works when embedded), make sure
+       "Allow embedding" is ON in YouTube Studio settings, then
+       grab the video ID from the URL — e.g. for
+       youtube.com/watch?v=abc123XYZ the ID is "abc123XYZ" — and
+       paste it into the iframe src below, replacing YOUR_VIDEO_ID.
      ============================================================ */
 
   :root{
@@ -139,16 +150,17 @@
     opacity:.85; border-radius:2px; box-shadow:0 2px 4px rgba(0,0,0,.1);
   }
   .photo-slot{
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
     width:100%; aspect-ratio:9/16; background:var(--teal-light); border:2px dashed var(--teal);
-    border-radius:4px; cursor:pointer; color:var(--teal); text-align:center;
+    border-radius:4px; color:var(--teal); text-align:center;
     overflow:hidden; position:relative;
   }
+  .photo-slot .placeholder{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
+    justify-content:center;
+  }
   .photo-slot .add-icon{ font-size:1.8rem; line-height:1; }
-  .photo-slot .add-text{ font-size:.78rem; margin-top:6px; font-weight:600; padding:0 6px;}
-  .photo-slot img{ width:100%; height:100%; object-fit:contain; display:none; background:var(--teal-light); }
-  .photo-slot.loaded{ border:none; }
-  .photo-slot.loaded img{ display:block; animation: photoPop .5s ease-out; }
+  .photo-slot .add-text{ font-size:.74rem; margin-top:6px; font-weight:600; padding:0 6px; font-family:monospace; }
+  .photo-slot img{ width:100%; height:100%; object-fit:contain; display:none; position:relative; z-index:2; animation: photoPop .5s ease-out; }
   @keyframes photoPop{ 0%{ opacity:0; transform:scale(1.15);} 100%{ opacity:1; transform:scale(1);} }
   .caption{
     font-family:'Caveat', cursive; font-size:1.2rem; text-align:center;
@@ -162,24 +174,16 @@
     position:relative; background:#1d2a2c; box-shadow:0 20px 40px rgba(40,50,56,.22);
     border:4px solid var(--white-soft);
   }
-  .video-card video{ width:100%; height:100%; object-fit:contain; display:block; background:#11181a; }
+  .video-card iframe{ width:100%; height:100%; border:0; display:block; background:#11181a; pointer-events:none; }
   .video-overlay{
     position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
-    justify-content:center; gap:8px; cursor:pointer; color:#fff;
-    background: linear-gradient(160deg, rgba(226,120,78,.55), rgba(47,111,107,.6));
+    justify-content:center; gap:8px; pointer-events:none; color:#fff;
+    background: linear-gradient(160deg, rgba(226,120,78,.4), rgba(47,111,107,.45));
     text-align:center; transition: opacity .35s ease; padding:14px;
   }
   .video-overlay span{ font-size:2.2rem; }
   .video-overlay p{ margin:0; font-weight:600; font-size:.95rem; }
-  .video-overlay small{ opacity:.9; font-weight:500; }
-  .video-card.has-video .video-overlay{ background: rgba(20,20,20,0); }
-  .video-card.has-video .video-overlay .label-text{ display:none; }
   .video-card.playing .video-overlay{ opacity:0; }
-  .replace-tag{
-    position:absolute; bottom:8px; right:8px; font-size:.7rem; background:rgba(0,0,0,.45);
-    color:#fff; padding:4px 9px; border-radius:20px; opacity:0; transition:opacity .2s ease;
-  }
-  .video-card.has-video:hover .replace-tag{ opacity:1; }
 
   /* ================= MAGIC BUTTONS ================= */
   .magic-row{ display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-bottom:36px; }
@@ -332,38 +336,34 @@
 <section id="gallery">
   <p class="eyebrow">Memory Lane</p>
   <h2 class="section-title">Our Little Moments 📸</h2>
-  <p class="section-sub">tap any box below to drop in a photo</p>
+  <p class="section-sub">drop your photos into the <code>public</code> folder — see file names below</p>
   <div class="gallery">
     <div class="polaroid"><div class="tape"></div>
-      <label class="photo-slot">
-        <input type="file" accept="image/*" hidden onchange="loadPhoto(event,this.parentElement)">
-        <span class="add-icon">+</span><span class="add-text">add a photo</span>
-        <img alt="">
-      </label>
+      <div class="photo-slot">
+        <div class="placeholder"><span class="add-icon">📷</span><span class="add-text">public/photo1.png</span></div>
+        <img src="public/photo1.png" alt="" onload="this.style.display='block'; this.previousElementSibling.style.display='none';" onerror="this.style.display='none';">
+      </div>
       <p class="caption">the first time we met</p>
     </div>
     <div class="polaroid"><div class="tape"></div>
-      <label class="photo-slot">
-        <input type="file" accept="image/*" hidden onchange="loadPhoto(event,this.parentElement)">
-        <span class="add-icon">+</span><span class="add-text">add a photo</span>
-        <img alt="">
-      </label>
+      <div class="photo-slot">
+        <div class="placeholder"><span class="add-icon">📷</span><span class="add-text">public/photo2.png</span></div>
+        <img src="public/photo2.png" alt="" onload="this.style.display='block'; this.previousElementSibling.style.display='none';" onerror="this.style.display='none';">
+      </div>
       <p class="caption">that silly trip 🚗</p>
     </div>
     <div class="polaroid"><div class="tape"></div>
-      <label class="photo-slot">
-        <input type="file" accept="image/*" hidden onchange="loadPhoto(event,this.parentElement)">
-        <span class="add-icon">+</span><span class="add-text">add a photo</span>
-        <img alt="">
-      </label>
+      <div class="photo-slot">
+        <div class="placeholder"><span class="add-icon">📷</span><span class="add-text">public/photo3.png</span></div>
+        <img src="public/photo3.png" alt="" onload="this.style.display='block'; this.previousElementSibling.style.display='none';" onerror="this.style.display='none';">
+      </div>
       <p class="caption">our favourite café ☕</p>
     </div>
     <div class="polaroid"><div class="tape"></div>
-      <label class="photo-slot">
-        <input type="file" accept="image/*" hidden onchange="loadPhoto(event,this.parentElement)">
-        <span class="add-icon">+</span><span class="add-text">add a photo</span>
-        <img alt="">
-      </label>
+      <div class="photo-slot">
+        <div class="placeholder"><span class="add-icon">📷</span><span class="add-text">public/photo4.png</span></div>
+        <img src="public/photo4.png" alt="" onload="this.style.display='block'; this.previousElementSibling.style.display='none';" onerror="this.style.display='none';">
+      </div>
       <p class="caption">just us, being us</p>
     </div>
   </div>
@@ -373,17 +373,16 @@
 <section id="video">
   <p class="eyebrow">A Little Surprise</p>
   <h2 class="section-title">Hover To Play 🎬</h2>
-  <p class="section-sub">click once to add your video, then just hover over it</p>
+  <p class="section-sub">hover over it to play the video</p>
   <div class="video-wrap">
     <div class="video-card" id="videoCard">
-      <video id="bdayVideo" playsinline loop></video>
-      <label class="video-overlay" id="videoOverlay">
-        <input type="file" accept="video/*" hidden onchange="loadVideo(event)">
+      <iframe id="ytPlayer"
+        src="https://www.youtube.com/embed/YicDB7j8aME?enablejsapi=1&rel=0&playsinline=1&modestbranding=1"
+        frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      <div class="video-overlay" id="videoOverlay">
         <span>🎬</span>
-        <p class="label-text">click to add a video</p>
-        <small class="label-text">then hover over it to play ✨</small>
-      </label>
-      <span class="replace-tag">click to replace</span>
+        <p>hover to play</p>
+      </div>
     </div>
   </div>
 </section>
@@ -468,44 +467,34 @@ document.querySelector('.fullname-tag').textContent = 'aka ' + CONFIG.fullName +
   }
 })();
 
-/* ---------- photo upload ---------- */
-function loadPhoto(event, slotEl){
-  const file = event.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    const img = slotEl.querySelector('img');
-    img.src = e.target.result;
-    slotEl.classList.add('loaded');
-  };
-  reader.readAsDataURL(file);
-}
+/* ---------- photos load straight from /public, no JS needed ---------- */
 
-/* ---------- video upload + hover to play ---------- */
+/* ---------- YouTube embed: hover to play ---------- */
 const videoCard = document.getElementById('videoCard');
-const bdayVideo = document.getElementById('bdayVideo');
+const ytPlayer = document.getElementById('ytPlayer');
 
-function loadVideo(event){
-  const file = event.target.files[0];
-  if(!file) return;
-  bdayVideo.src = URL.createObjectURL(file);
-  videoCard.classList.add('has-video');
+function ytCommand(func, args = []){
+  if(!ytPlayer || !ytPlayer.contentWindow) return;
+  ytPlayer.contentWindow.postMessage(JSON.stringify({ event:'command', func, args }), '*');
 }
+
 videoCard.addEventListener('mouseenter', () => {
-  if(!videoCard.classList.contains('has-video')) return;
   videoCard.classList.add('playing');
-  bdayVideo.currentTime = 0;
-  bdayVideo.play().catch(()=>{});
+  ytCommand('playVideo');
 });
 videoCard.addEventListener('mouseleave', () => {
-  if(!videoCard.classList.contains('has-video')) return;
   videoCard.classList.remove('playing');
-  bdayVideo.pause();
-  bdayVideo.currentTime = 0;
+  ytCommand('pauseVideo');
+  ytCommand('seekTo', [0, true]);
 });
-videoCard.addEventListener('click', (e) => {
-  if(videoCard.classList.contains('has-video') && e.target.tagName !== 'INPUT'){
-    document.getElementById('videoOverlay').querySelector('input').click();
+// fallback for touch devices (no real hover) — tap toggles play/pause
+videoCard.addEventListener('click', () => {
+  if(videoCard.classList.contains('playing')){
+    videoCard.classList.remove('playing');
+    ytCommand('pauseVideo');
+  } else {
+    videoCard.classList.add('playing');
+    ytCommand('playVideo');
   }
 });
 
